@@ -44,6 +44,7 @@ type UppercaseLetter =
   | "Z";
 type LowercaseLetter = Lowercase<UppercaseLetter>;
 type Letter = UppercaseLetter | LowercaseLetter;
+export type Digit = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 // This type can be extended as needed to support all the desired
 // key combinations
 type KeyCombo =
@@ -51,7 +52,9 @@ type KeyCombo =
   | Letter
   | `${"Control" | "Meta"}+${"d" | "s" | "Enter"}`
   // d,s,t - journal filters; f - filters; g - reports
-  | `${"d" | "f" | "g" | "s" | "t"} ${Letter}`;
+  | `${"d" | "f" | "g" | "s" | "t"} ${Letter}`
+  // g 1-9 - custom sidebar links
+  | `g ${Digit}`;
 /** A handler function or an element to click. */
 type KeyboardShortcutAction = ((event: KeyboardEvent) => void) | HTMLElement;
 /** The currently active keyboard shortcuts */
@@ -95,6 +98,10 @@ function keydown(event: KeyboardEvent): void {
       handler.focus();
     } else if (handler instanceof HTMLElement) {
       event.preventDefault();
+      if (handler.getAttribute("role") === "combobox") {
+        // focus it so that the opened list can be navigated with the keyboard
+        handler.focus();
+      }
       handler.click();
     } else {
       handler(event);

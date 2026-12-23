@@ -2,6 +2,7 @@
   import { url_for } from "../helpers.ts";
   import { _ } from "../i18n.ts";
   import {
+    type Digit,
     keyboard_shortcut,
     show_keyboard_shortcuts,
   } from "../keyboard-shortcuts.ts";
@@ -21,8 +22,13 @@
 
 {#if sidebar_links.length}
   <ul class="navigation">
-    {#each sidebar_links as [label, link] (link)}
-      <Link report={link} name={label} remote />
+    {#each sidebar_links as [label, link], index (link)}
+      <Link
+        report={link}
+        name={label}
+        remote
+        key={index < 9 ? `g ${(index + 1).toString() as Digit}` : undefined}
+      />
     {/each}
   </ul>
 {/if}
@@ -57,7 +63,7 @@
   <Link report="statistics" name={_("Statistics")} key="g s" />
 </ul>
 <ul class="navigation">
-  <Link report="editor" name={_("Editor")} key="g e">
+  <Link report="editor" name={_("Editor")}>
     <a
       href="#add-transaction"
       class="secondary add-transaction"
@@ -71,6 +77,7 @@
     <Link
       report="errors"
       name={_("Errors")}
+      key="g e"
       bubble={[$errors.length, "error"]}
     />
   {/if}

@@ -53,5 +53,6 @@
     }
   }
   options={interval_options}
+  shortcut="i"
   description={(o: string) => interval_label(get_interval(o, $fiscal_year_end))}
 />

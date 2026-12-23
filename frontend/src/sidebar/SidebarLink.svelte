@@ -12,7 +12,7 @@
     /** Name to display for this link. */
     name: string;
     /** Key combination for the link. */
-    key?: KeySpec;
+    key?: KeySpec | undefined;
     /** Whether this is a remote link (for which we do not intercept clicks). */
     remote?: true;
     /** Show a bubble with a number */

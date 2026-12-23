@@ -15,6 +15,8 @@
     https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/
 -->
 <script lang="ts">
+  import { type KeySpec, keyboard_shortcut } from "../keyboard-shortcuts.ts";
+
   interface Props {
     /** The currently entered value. */
     value: string;
@@ -24,6 +26,8 @@
     description: (option: string) => string;
     /** Whether an option can be part of a multi-selection (separated by comma in value). */
     multiple_select?: (option: string) => boolean;
+    /** Keyboard shortcut to open the dropdown. */
+    shortcut?: KeySpec;
   }
 
   let {
@@ -31,6 +35,7 @@
     options,
     description,
     multiple_select,
+    shortcut,
   }: Props = $props();
 
   /** Whether the list of options in the Combobox popup is hidden. */
@@ -164,6 +169,7 @@
     aria-controls={listbox_id}
     aria-activedescendant={active_id}
     class="muted"
+    {@attach keyboard_shortcut(shortcut)}
     onclick={actions.toggle}
     onblur={actions.close}
     onkeydown={(event) => {
