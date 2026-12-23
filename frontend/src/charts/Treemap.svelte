@@ -53,20 +53,33 @@
       <rect fill={fill(d)} width={d.x1 - d.x0} height={d.y1 - d.y0} />
       <a href={$url_for_account(account)}>
         <text
-          dy=".5em"
           x={(d.x1 - d.x0) / 2}
           y={(d.y1 - d.y0) / 2}
           text-anchor="middle"
           {@attach (node: SVGTextElement) => {
-            // Hide account names that are too long.
-            const length = node.getComputedTextLength();
-            node.style.visibility =
-              d.x1 - d.x0 > length + 4 && d.y1 - d.y0 > 14
-                ? "visible"
-                : "hidden";
+            // Hide account names that are too long, and show the amount
+            // line below the name only if it fits too.
+            const [name, amount] = node.children as unknown as [
+              SVGTSpanElement,
+              SVGTSpanElement,
+            ];
+            const width = d.x1 - d.x0;
+            const height = d.y1 - d.y0;
+            const name_fits =
+              width > name.getComputedTextLength() + 4 && height > 14;
+            const amount_fits =
+              name_fits &&
+              width > amount.getComputedTextLength() + 4 &&
+              height > 28;
+            node.style.visibility = name_fits ? "visible" : "hidden";
+            amount.style.visibility = amount_fits ? "visible" : "hidden";
+            name.setAttribute("dy", amount_fits ? "0em" : ".5em");
           }}
         >
-          {leaf(account)}
+          <tspan>{leaf(account)}</tspan>
+          <tspan class="amount" x={(d.x1 - d.x0) / 2} dy="1.3em">
+            {balance_with_percentage($ctx, d, currency)}
+          </tspan>
         </text>
       </a>
     </g>
@@ -80,5 +93,9 @@
 
   text {
     fill: var(--text-color-chart);
+  }
+
+  .amount {
+    font-size: x-small;
   }
 </style>
