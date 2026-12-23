@@ -14,6 +14,7 @@ from unicodedata import normalize
 from fava.context import g
 
 if TYPE_CHECKING:  # pragma: no cover
+    from collections.abc import Sequence
     from typing import TypeVar
 
     from fava.beans.abc import Directive
@@ -27,14 +28,20 @@ if TYPE_CHECKING:  # pragma: no cover
 ZERO = Decimal()
 
 
-def meta_items(meta: Meta | None) -> list[tuple[str, MetaValue]]:
-    """Remove keys from a dictionary."""
+def meta_items(
+    meta: Meta | None, hidden_keys: Sequence[str] = ()
+) -> list[tuple[str, MetaValue]]:
+    """Remove internal keys, and the given hidden keys, from a dictionary."""
     if not meta:  # pragma: no cover
         return []
     return [
         (key, value)
         for key, value in meta.items()
-        if not (key in {"filename", "lineno"} or key.startswith("__"))
+        if not (
+            key in {"filename", "lineno"}
+            or key.startswith("__")
+            or key in hidden_keys
+        )
     ]
 
 

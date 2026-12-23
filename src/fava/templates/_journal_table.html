@@ -41,6 +41,7 @@
 {% macro journal_table_contents(entries, show_change_and_balance=False, ledger=None) %}
 {% set ledger = ledger or g.ledger %}
 {% set show_metadata_indicators = ledger.fava_options.show_metadata_indicators %}
+{% set hidden_metadata_keys = ledger.fava_options.hidden_metadata_keys %}
 {% autoescape false %}
 {% for entry in entries %}
     {% if show_change_and_balance %}
@@ -49,7 +50,7 @@
         {% set index, entry = entry %}
     {% endif %}
     {% set type = entry.__class__.__name__.lower() %}
-    {% set metadata_items = entry.meta|meta_items %}
+    {% set metadata_items = entry.meta|meta_items(hidden_metadata_keys) %}
     {% set entry_hash = entry|hash_entry -%}
     <li class='{{ type }} {{ entry.type or '' }} {{ entry.flag|flag_to_type if entry.flag else '' }}{{ ' linked' if entry.tags and 'linked' in entry.tags else '' }}{{ ' discovered' if entry.tags and 'discovered' in entry.tags else '' }}'>
         <p>
@@ -97,7 +98,7 @@
           {%- if show_metadata_indicators %}{{- _render_metadata_indicators(metadata_items) -}}{% endif -%}
           {%- for posting in entry.postings -%}
           <span{% if posting.flag %} class='{{ posting.flag|flag_to_type }}'{% endif %}></span>
-          {%- if show_metadata_indicators %}{{- _render_metadata_indicators(posting.meta|meta_items) -}}{% endif -%}
+          {%- if show_metadata_indicators %}{{- _render_metadata_indicators(posting.meta|meta_items(hidden_metadata_keys)) -}}{% endif -%}
           {%- endfor -%}
         </span>
         {% if type == 'balance' %}

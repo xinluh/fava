@@ -242,6 +242,15 @@ if the income is greater than the expenses for a given timespan.
 Note: To keep consistency with the internal accounting of beancount, the journal
 and the individual account pages are not affected by this configuration option.
 
+## hidden-metadata-keys
+
+Default: Not set
+
+Space-separated list of metadata keys that get no metadata indicator in the
+journal, e.g. ids added by importers:
+
+    2016-04-14 custom "fava-option" "hidden-metadata-keys" "pc_import plaid_import"
+
 ## conversion-currencies
 
 Default: Not set
