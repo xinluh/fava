@@ -150,7 +150,8 @@
   }
 
   .description {
-    flex: 1;
+    display: flex;
+    flex: 2 0 13em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -222,10 +223,11 @@
 
   .indicators {
     display: flex;
-    flex-shrink: 3;
-    flex-wrap: wrap;
+    flex: 1 3 0;
     align-items: center;
     justify-content: flex-end;
+    max-width: max-content;
+    overflow: hidden;
     cursor: pointer;
 
     span {
@@ -248,8 +250,9 @@
       font-size: 10px;
       line-height: 16px;
       color: var(--journal-metadata-indicator);
+      min-width: 10px;
       text-transform: lowercase;
-      border-radius: 20px;
+      border-radius: 10px;
     }
   }
 }
@@ -272,6 +275,10 @@
     /* show a colored top border for all entries */
     > li {
       border-top: thin solid var(--entry-background);
+    }
+
+    .flag {
+      width: 1rem;
     }
 
     .head .flag {

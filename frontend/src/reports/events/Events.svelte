@@ -14,11 +14,16 @@
   let charts = $derived([
     new ScatterPlot(
       _("Events"),
-      events.map(({ date, type, description }) => ({
-        date: new Date(date),
-        type,
-        description,
-      })),
+      events.map(({ date, type, description, meta }) => {
+        // an optional `end` date in the metadata marks events spanning a period
+        const end = new Date(meta.get("end")?.toString() ?? "");
+        return {
+          date: new Date(date),
+          type,
+          description,
+          end: Number.isNaN(end.getTime()) ? null : end,
+        };
+      }),
     ),
   ]);
 </script>

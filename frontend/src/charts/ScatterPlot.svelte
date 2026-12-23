@@ -51,6 +51,24 @@
       const cy = y(d.type) ?? 0;
       path.moveTo(cx + 5, cy);
       path.arc(cx, cy, 5, 0, 2 * Math.PI);
+      if (d.end) {
+        const end_x = x(d.end);
+        path.moveTo(end_x + 3, cy);
+        path.arc(end_x, cy, 3, 0, 2 * Math.PI);
+      }
+    }
+    return path.toString();
+  };
+
+  /** Lines from the start to the end date of events that span a period. */
+  const period_lines_shape = (dots: readonly ScatterPlotDatum[]) => {
+    const path = pathRound(1);
+    for (const d of dots) {
+      if (d.end) {
+        const cy = y(d.type) ?? 0;
+        path.moveTo(x(d.date), cy);
+        path.lineTo(x(d.end), cy);
+      }
     }
     return path.toString();
   };
@@ -74,7 +92,8 @@
   );
 
   function tooltip_text(d: ScatterPlotDatum) {
-    return [d.description, domHelpers.em(day(d.date))];
+    const dates = d.end ? `${day(d.date)} - ${day(d.end)}` : day(d.date);
+    return [d.description, domHelpers.em(dates)];
   }
 
   const tooltip_find: TooltipFindNode = (x_pointer, y_pointer) => {
@@ -107,8 +126,20 @@
     <Axis y axis={y_axis} />
     <g filter={desaturate_future_filter}>
       {#each dots_by_type as [type, dots] (type)}
+        <path
+          class="period"
+          d={period_lines_shape(dots)}
+          stroke={scatterplot_scale(type)}
+        />
         <path d={dots_shape(dots)} fill={scatterplot_scale(type)} />
       {/each}
     </g>
   </Brush>
 </svg>
+
+<style>
+  .period {
+    fill: none;
+    stroke-width: 3px;
+  }
+</style>

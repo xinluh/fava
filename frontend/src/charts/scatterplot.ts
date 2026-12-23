@@ -7,6 +7,8 @@ export interface ScatterPlotDatum {
   readonly date: Date;
   readonly type: string;
   readonly description: string;
+  /** Optional end date, for events that span a period (set by the events report). */
+  readonly end?: Date | null;
 }
 
 const scatterplot_validator = object({

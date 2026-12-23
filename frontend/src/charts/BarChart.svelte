@@ -35,7 +35,7 @@
   const tooltip = get_chart_tooltip();
 
   // Constant dimensions
-  const max_column_width = 100;
+  const max_column_width = 40;
   const margin = { top: 10, right: 10, bottom: 30, left: 40 };
   const height = 250;
   const inner_height = height - margin.top - margin.bottom;

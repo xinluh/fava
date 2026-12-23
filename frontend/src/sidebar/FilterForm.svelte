@@ -85,6 +85,10 @@
       max-width: 18rem;
     }
 
+    & > :global(span:focus-within) {
+      max-width: 48rem;
+    }
+
     & :global(input) {
       outline: none;
       background-color: var(--background);

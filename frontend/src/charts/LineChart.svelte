@@ -4,7 +4,7 @@
   import { pathRound } from "d3-path";
   import { quadtree } from "d3-quadtree";
   import { scaleLinear, scaleUtc } from "d3-scale";
-  import { area, curveStepAfter, line } from "d3-shape";
+  import { area, curveMonotoneX, line } from "d3-shape";
 
   import {
     chart_toggled_currencies_set,
@@ -66,7 +66,7 @@
     line<LineChartDatum>()
       .x((d) => x(d.date))
       .y((d) => y(d.value))
-      .curve(curveStepAfter),
+      .curve(curveMonotoneX),
   );
 
   let area_shape = $derived(
@@ -74,7 +74,7 @@
       .x((d) => x(d.date))
       .y1((d) => y(d.value))
       .y0(Math.min(inner_height, y(0)))
-      .curve(curveStepAfter),
+      .curve(curveMonotoneX),
   );
 
   const dots_shape = (values: readonly LineChartDatum[]) => {
@@ -82,8 +82,8 @@
     for (const d of values) {
       const cx = x(d.date);
       const cy = y(d.value);
-      path.moveTo(cx + 2, cy);
-      path.arc(cx, cy, 2, 0, 2 * Math.PI);
+      path.moveTo(cx + 1, cy);
+      path.arc(cx, cy, 1, 0, 2 * Math.PI);
     }
     return path.toString();
   };
@@ -132,20 +132,18 @@
         <path d={line_shape(d.values)} stroke={$currencies_scale(d.name)} />
       {/each}
     </g>
-    {#if $line_chart_mode === "line"}
-      <g filter={desaturate_future_filter}>
-        {#each data as d (d.name)}
-          <path d={dots_shape(d.values)} fill={$currencies_scale(d.name)} />
-        {/each}
-      </g>
-    {/if}
+    <g filter={desaturate_future_filter}>
+      {#each data as d (d.name)}
+        <path d={dots_shape(d.values)} fill={$currencies_scale(d.name)} />
+      {/each}
+    </g>
   </Brush>
 </svg>
 
 <style>
   .lines path {
     fill: none;
-    stroke-width: 2px;
+    stroke-width: 1px;
   }
 
   .area path {

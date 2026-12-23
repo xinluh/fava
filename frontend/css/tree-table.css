@@ -16,13 +16,11 @@
 }
 
 .tree-table-new .num {
-  /** Space for about 14 characters, so a number like 1234512345.123 fits. */
-  width: 9em;
+  width: 11em;
 }
 
 .tree-table-new .other {
-  /** Space for about 18 (four more) characters, so an amount like 1234512345.123 USD fits. */
-  width: 12em;
+  width: 10em;
 }
 
 .tree-table.fullwidth {

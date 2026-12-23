@@ -805,6 +805,9 @@ def get_account_report(
             key="changes",
         ),
     ]
+    if a.startswith(("Income", "Expenses")):
+        # for income and expenses, the changes chart is the more useful default
+        charts.reverse()
 
     if r in {"changes", "balances"}:
         accumulate = r == "balances"

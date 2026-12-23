@@ -10,8 +10,12 @@
 
   let { events }: Props = $props();
 
+  /** The event's optional `end` metadata, e.g. for events spanning a period. */
+  const end = (event: Event): string => event.meta.get("end")?.toString() ?? "";
+
   const columns = [
     new DateColumn<Event>(_("Date")),
+    new StringColumn<Event>(_("End"), (d) => end(d)),
     new StringColumn<Event>(_("Description"), (d) => d.description),
   ] as const;
   let sorter = $state(new Sorter(columns[0], "desc"));
@@ -31,6 +35,7 @@
     {#each sorted_events as event (`${event.date}-${event.description}`)}
       <tr>
         <td>{event.date}</td>
+        <td>{end(event)}</td>
         <td>{event.description}</td>
       </tr>
     {/each}

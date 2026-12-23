@@ -164,7 +164,10 @@ function bind_key(spec: KeySpec, handler: KeyboardShortcutAction): () => void {
   }
   SHORTCUTS.set(key, handler);
   return () => {
-    SHORTCUTS.delete(key);
+    // a duplicate binding may have replaced this one; don't unbind that
+    if (SHORTCUTS.get(key) === handler) {
+      SHORTCUTS.delete(key);
+    }
   };
 }
 
