@@ -86,6 +86,11 @@
         {% elif type == 'transaction' %}
             <strong class='payee'>{{ entry.payee or '' }}</strong>{% if entry.payee and entry.narration %}<span class='separator'></span>{% endif %}{{ entry.narration or '' }}
             {{ _render_tags_links(entry) }}
+            {% set dest_posting = entry|single_income_or_expense_posting %}
+            {% if dest_posting %}
+            {% set dest_parts = dest_posting.account.rsplit(':', 1) %}
+            <span class='dest-account'><span class='dest-account-parent'>{{ dest_parts[0] }}:</span><a href='{{ url_for('account', name=dest_posting.account) }}'>{{ dest_parts[1] }}</a></span>
+            {% endif %}
         {% endif %}
         </span>
         <span class='indicators'>

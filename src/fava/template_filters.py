@@ -16,8 +16,10 @@ from fava.context import g
 if TYPE_CHECKING:  # pragma: no cover
     from typing import TypeVar
 
+    from fava.beans.abc import Directive
     from fava.beans.abc import Meta
     from fava.beans.abc import MetaValue
+    from fava.beans.abc import Posting
 
     T = TypeVar("T")
 
@@ -34,6 +36,19 @@ def meta_items(meta: Meta | None) -> list[tuple[str, MetaValue]]:
         for key, value in meta.items()
         if not (key in {"filename", "lineno"} or key.startswith("__"))
     ]
+
+
+def single_income_or_expense_posting(entry: Directive) -> Posting | None:
+    """The transaction's only Income or Expenses posting, to show as its "destination" in the journal.
+
+    None unless the entry has exactly one Income posting and no Expenses posting, or vice versa.
+    """
+    postings = getattr(entry, "postings", None) or []
+    income = [p for p in postings if p.account.startswith("Income:")]
+    expenses = [p for p in postings if p.account.startswith("Expenses:")]
+    if len(income) + len(expenses) == 1:
+        return (income or expenses)[0]
+    return None
 
 
 def replace_numbers(value: T) -> str | None:

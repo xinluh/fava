@@ -172,6 +172,21 @@
     white-space: normal;
   }
 
+  /* the "destination" account of a transaction, see the single_income_or_expense_posting filter */
+  .dest-account {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: 0.5em;
+    font-size: 0.8em;
+    color: gray;
+  }
+
+  .dest-account-parent {
+    color: var(--journal-link);
+  }
+
   .tag,
   .link {
     margin-left: 8px;
