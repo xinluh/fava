@@ -40,9 +40,12 @@ def _frontend_sources(root: Path) -> Iterable[Path]:
 
 def _compile_frontend(root: Path) -> None:
     """Compile the frontend (if changed or missing)."""
-    source_mtime = max(p.stat().st_mtime_ns for p in _frontend_sources(root))
     app_js = root / "src/fava/static/app.js"
-    if app_js.exists() and source_mtime <= app_js.stat().st_mtime_ns:
+    if app_js.exists():
+        # The built frontend is committed on this branch so that it can be
+        # installed from git without npm. File times after a clone are
+        # arbitrary, so don't compare them to decide whether to rebuild:
+        # run `npm run build` explicitly after frontend changes.
         return
 
     npm = shutil.which("npm")
